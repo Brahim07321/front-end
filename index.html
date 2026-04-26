@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <style>
+        :root {
+--sidebar-width: 250px;
+--header-height: 60px;
+/* Card Colors */
+--card-blue: #3498db;
+--card-green: #2ecc71;
+--card-orange: #e67e22;
+--card-red: #e74c3c;
+--card-purple: #9b59b6;
+--card-pink: #e84393;
+/* Menu Item Colors */
+--menu-dashboard: #3498db;
+--menu-category: #2ecc71;
+--menu-product: #e67e22;
+--menu-customer: #e74c3c;
+--menu-supplier: #9b59b6;
+--menu-outgoing: #f39c12;
+--menu-purchase: #1abc9c;
+--menu-users: #34495e;
+}
+/* Card Colors */
+.card-blue {
+background-color: var(--card-blue);
+}
+
+.card-green {
+background-color: var(--card-green);
+}
+
+.card-orange {
+background-color: var(--card-orange);
+}
+
+.card-red {
+background-color: var(--card-red);
+}
+
+.card-purple {
+background-color: var(--card-purple);
+}
+
+.card-pink {
+background-color: var(--card-pink);
+}
+
+    </style>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="admin-profile">
+            <div class="admin-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="admin-info">
+                <h5>Admin</h5>
+                <p><span class="badge bg-success">Online</span></p>
+            </div>
+        </div>
+        <ul class="nav-menu">
+            <a href="index.html">           
+                 <li class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</li>
+            </a>
+            <a href="Facture.html">            
+                <li><i class="fas fa-file-invoice"></i>Facture</li>
+            </a>
+            <a href="Category.html">
+                <li><i class="fas fa-tags"></i> Category</li>
+            </a>
+            <a href="product.html">
+                <li><i class="fas fa-box"></i> Product</li>
+            </a>
+            <a href="Customer.html">
+                <li><i class="fas fa-users"></i> Customer</li>
+            </a>
+            <a href="stock.html">
+                <li><i class="fas fa-boxes"></i> Stock</li>
+            </a>
+            <a href="archife.html">
+                <li><i class="fas fa-archive"></i> archife Factures </li>
+            </a>
+            <li><i class="fas fa-sign-in-alt"></i> Purchase Products</li>
+            <li><i class="fas fa-user-cog"></i> System Users</li>
+        </ul>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <button class="sidebar-toggle" id="sidebarToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        <h1>Inventory System</h1>
+        <div class="user-profile">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSJjdXJyZW50Q29sb3IiIGQ9Ik0yNTYgMEMxMTQuNiAwIDAgMTE0LjYgMCAyNTZzMTE0LjYgMjU2IDI1NiAyNTYgMjU2LTExNC42IDI1Ni0yNTZTMzk3LjQgMCAyNTYgMHptMCAxMjhjMzUuMyAwIDY0IDI4LjcgNjQgNjRzLTI4LjcgNjQtNjQgNjQtNjQtMjguNy02NC02NCAyOC43LTY0IDY0LTY0em0wIDI4OGMtODUuNSAwLTE2MC42LTUzLjMtMTkwLjQtMTI4aDM4MC44Yy0yOS44IDc0LjctMTA0LjkgMTI4LTE5MC40IDEyOHoiLz48L3N2Zz4=" alt="User">
+            <span>Admin</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <h2>Dashboard Overview</h2>
+        <p class="text-muted">Welcome back, Admin. Here's what's happening with your inventory today.</p>
+        
+        <div class="dashboard-cards">
+            <!-- FACTURE Card -->
+  
+    <div class="card card-blue " >
+        <div class="card-body">
+            <div class="card-icon">
+                <i class="fas fa-file-invoice"></i>
+            </div>
+            <div class="card-number">2</div>
+            <div class="card-title"> Facture</div>
+            <a href="Facture.html"><button class="card-more">More info<i class="fas fa-arrow-right"></i></button></button></a> 
+        </div>
+    </div>
+    
+    
+    <!-- Category Card -->
+    <div class="card card-green">
+        <div class="card-body">
+            <div class="card-icon">
+                <i class="fas fa-tags"></i>
+            </div>
+            <div class="card-number">4</div>
+            <div class="card-title">Categories</div>
+            <a href="Category.html"><button class="card-more">More info <i class="fas fa-arrow-right"></i></button></a>
+        </div>
+    </div>
+    
+    <!-- Product Card -->
+    <div class="card card-orange">
+        <div class="card-body">
+            <div class="card-icon">
+                <i class="fas fa-box-open"></i>
+            </div>
+            <div class="card-number">12</div>
+            <div class="card-title">Products</div>
+           <a href="product.html"> <button class="card-more">More info <i class="fas fa-arrow-right"></i></button></a>
+        </div>
+    </div>
+    
+    <!-- Customer Card -->
+    <div class="card card-red">
+        <div class="card-body">
+            <div class="card-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="card-number">8</div>
+            <div class="card-title">Customers</div>
+            <a href="Customer.html"><button class="card-more">More info <i class="fas fa-arrow-right"></i></button></a>
+        </div>
+    </div>
+    
+    <!-- Supplier Card -->
+    <div class="card card-purple">
+        <div class="card-body">
+            <div class="card-icon">
+                <i class="fas fa-boxes"></i>
+            </div>
+            <div class="card-number">5</div>
+            <div class="card-title">stock</div>
+           <a href="stock.html"><button class="card-more">More info <i class="fas fa-arrow-right"></i></button></a>
+        </div>
+    </div>
+    
+    <!-- Total Purchase Card -->
+    <div class="card card-pink">
+        <div class="card-body">
+            <div class="card-icon">
+                <i class="fas fa-archive"></i>
+            </div>
+            <div class="card-number">100</div>
+            <div class="card-title">Total Factures</div>
+           <a href="archife.html"> <button class="card-more">More info <i class="fas fa-arrow-right"></i></button></a>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facturation - Système d'Inventaire</title>
+    <link rel="stylesheet" href="facture.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ 
+</head>
+<body>
+    <div class="container">
+        <div class="invoice-container">
+            <!-- En-tête -->
+            <div class="invoice-header">
+                <div>
+                    <h1 class="invoice-title">FACTURE</h1>
+                    <p class="mb-0">Date: <span id="invoice-date"></span></p>
+                    <p>N° Facture: <span id="invoice-number">INV-00123</span></p>
+                </div>
+                <div class="text-end">
+                    <img src="https://via.placeholder.com/180x60?text=Company+Logo" class="company-logo">
+                    <p class="mb-0">Entreprise XYZ</p>
+                    <p class="mb-0">contact@entreprise.ma</p>
+                    <p class="mb-0">+212 600 000 000</p>
+                </div>
+            </div>
+           
+          
+            <!-- Info Client -->
+            <div class="client-info">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Client:</h5>
+                        <div class="mb-2">
+                            <div class="combo-container">
+                                <input type="text" 
+                                       class="combo-input" 
+                                       placeholder="Sélectionnez ou tapez..."
+                                       id="comboInput">
+                                
+                                <div class="combo-options" id="comboOptions">
+                                    <div class="combo-option" data-value="1">Option 1</div>
+                                    <div class="combo-option" data-value="2">Option 2</div>
+                                    <div class="combo-option" data-value="3">Option 3</div>
+                                    <div class="combo-option" data-value="4">Option 4</div>
+                                    <div class="combo-option" data-value="5">Option 5</div>
+                                </div>
+                            </div>                       
+                         </div>
+                         <script>
+                            const comboInput = document.getElementById('comboInput');
+                            const comboOptions = document.getElementById('comboOptions');
+                            const options = document.querySelectorAll('.combo-option');
+                    
+                            // Ouvrir les options
+                            comboInput.addEventListener('click', () => {
+                                comboOptions.style.display = 'block';
+                            });
+                    
+                            // Filtrer les options
+                            comboInput.addEventListener('input', (e) => {
+                                const searchTerm = e.target.value.toLowerCase();
+                                options.forEach(option => {
+                                    const text = option.textContent.toLowerCase();
+                                    option.style.display = text.includes(searchTerm) ? 'block' : 'none';
+                                });
+                            });
+                    
+                            // Sélection d'option
+                            options.forEach(option => {
+                                option.addEventListener('click', () => {
+                                    comboInput.value = option.textContent;
+                                    comboOptions.style.display = 'none';
+                                });
+                            });
+                    
+                            // Fermer quand on clique en dehors
+                            document.addEventListener('click', (e) => {
+                                if (!e.target.closest('.combo-container')) {
+                                    comboOptions.style.display = 'none';
+                                }
+                            });
+                    
+                            // Navigation clavier
+                            comboInput.addEventListener('keydown', (e) => {
+                                const active = document.querySelector('.combo-option.active');
+                                
+                                if (e.key === 'ArrowDown') {
+                                    e.preventDefault();
+                                    const next = active ? active.nextElementSibling : options[0];
+                                    if (next) {
+                                        options.forEach(o => o.classList.remove('active'));
+                                        next.classList.add('active');
+                                    }
+                                }
+                                
+                                if (e.key === 'ArrowUp') {
+                                    e.preventDefault();
+                                    const prev = active ? active.previousElementSibling : options[options.length - 1];
+                                    if (prev) {
+                                        options.forEach(o => o.classList.remove('active'));
+                                        prev.classList.add('active');
+                                    }
+                                }
+                                
+                                if (e.key === 'Enter' && active) {
+                                    comboInput.value = active.textContent;
+                                    comboOptions.style.display = 'none';
+                                }
+                            });
+                        </script>
+                        <div class="mb-2">
+                            <input type="text" class="form-control editable-field" placeholder="Adresse" value="123 Rue Principale, Casablanca">
+                        </div>
+                        <div class="mb-2">
+                            <input type="tel" class="form-control editable-field" placeholder="Téléphone" value="+212 600-123456">
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <h5>Détails Paiement:</h5>
+                        <div class="mb-2">
+                            <input type="date" class="form-control editable-field" id="due-date">
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+
+            <!-- Liste des Articles -->
+            <table class="items-table">
+                <thead>
+                    <tr>
+                        <th>Catégorie</th>
+                        <th>Produit</th>
+                        <th>Prix Unitaire</th>
+                        <th>Quantité</th>
+                        <th>Total</th>
+                        <th class="no-print"></th>
+                    </tr>
+                </thead>
+                <tbody id="items-list">
+                    <tr>
+                        <td> 
+                            <select class="form-select" id="productCategory" name="productCategory" required>
+                              <option value="">--Catégorie --</option>
+                              <option value="categorie_un">Catégorie Un</option>
+                              <option value="categorie_deux">Catégorie Deux</option>
+                              <option value="categorie_trois">Catégorie Trois</option>
+                            </select></td>
+                        <td><input type="text" class="form-control" placeholder="Nom produit"></td>
+                        <td><input type="number" class="form-control price" step="0.01"></td>
+                        <td><input type="number" class="form-control quantity" min="1" value="1"></td>
+                        <td><span class="total">0.00</span> MAD</td>
+                        <td class="no-print"><i class="fas fa-times delete-item"></i></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Contrôles -->
+            <div class="no-print text-end mb-3">
+                <button class="btn btn-success" id="add-item">
+                    <i class="fas fa-plus"></i> Ajouter Article
+                </button>
+            </div>
+
+            <!-- Totaux -->
+            <div class="total-section">
+                <div class="row">
+                    <div class="col-md-6"></div>
+                    <div class="col-md-6">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Sous-total:</span>
+                            <span id="subtotal">0.00</span> MAD
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Taxe (20%):</span>
+                            <span id="tax">0.00</span> MAD
+                        </div>
+                        <div class="d-flex justify-content-between fw-bold">
+                            <span>Total Général:</span>
+                            <span id="grand-total">0.00</span> MAD
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="mt-4 no-print">
+                <button class="btn btn-print" onclick="window.print()">
+                    <i class="fas fa-print"></i> Imprimer
+                </button>
+                <button class="btn btn-danger" id="reset-invoice">
+                    <i class="fas fa-redo"></i> Réinitialiser
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            // Date automatique
+            const formatDate = (date) => date.toLocaleDateString('fr-FR');
+            document.getElementById('invoice-date').textContent = formatDate(new Date());
+            document.getElementById('due-date').textContent = formatDate(new Date(Date.now() + 7 * 86400000));
+
+            // Gestion des articles
+            const itemsList = document.getElementById('items-list');
+            
+            // Ajouter article
+            document.getElementById('add-item').addEventListener('click', addItem);
+
+            // Supprimer article
+            itemsList.addEventListener('click', e => {
+                if(e.target.classList.contains('delete-item')) {
+                    e.target.closest('tr').remove();
+                    calculateTotal();
+                }
+            });
+
+            // Calcul automatique
+            itemsList.addEventListener('input', e => {
+                if(e.target.classList.contains('price') || e.target.classList.contains('quantity')) {
+                    const row = e.target.closest('tr');
+                    const price = parseFloat(row.querySelector('.price').value) || 0;
+                    const quantity = parseInt(row.querySelector('.quantity').value) || 0;
+                    row.querySelector('.total').textContent = (price * quantity).toFixed(2);
+                    calculateTotal();
+                }
+            });
+
+            // Réinitialiser
+            document.getElementById('reset-invoice').addEventListener('click', () => {
+                itemsList.innerHTML = `<tr>${document.querySelector('#items-list tr').innerHTML}</tr>`;
+                calculateTotal();
+            });
+
+            function addItem() {
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                <td> 
+                            <select class="form-select" id="productCategory" name="productCategory" required>
+                              <option value="">--Catégorie --</option>
+                              <option value="categorie_un">Catégorie Un</option>
+                              <option value="categorie_deux">Catégorie Deux</option>
+                              <option value="categorie_trois">Catégorie Trois</option>
+                            </select></td>
+                    <td><input type="text" class="form-control" placeholder="Nom produit"></td>
+                    <td><input type="number" class="form-control price" step="0.01"></td>
+                    <td><input type="number" class="form-control quantity" min="1" value="1"></td>
+                    <td><span class="total">0.00</span> MAD</td>
+                    <td class="no-print"><i class="fas fa-times delete-item"></i></td>
+                `;
+                itemsList.appendChild(newRow);
+            }
+
+            function calculateTotal() {
+                let subtotal = 0;
+                document.querySelectorAll('.total').forEach(total => {
+                    subtotal += parseFloat(total.textContent) || 0;
+                });
+                
+                const tax = subtotal * 0.2;
+                const grandTotal = subtotal + tax;
+                
+                document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+                document.getElementById('tax').textContent = tax.toFixed(2);
+                document.getElementById('grand-total').textContent = grandTotal.toFixed(2);
+            }
+
+            // Calcul initial
+            calculateTotal();
+        });
+    </script>
+</body>
+</html>

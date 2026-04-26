@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système d'Inventaire - Produits</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="product.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ 
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="admin-profile">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSJjdXJyZW50Q29sb3IiIGQ9Ik0yNTYgMEMxMTQuNiAwIDAgMTE0LjYgMCAyNTZzMTE0LjYgMjU2IDI1NiAyNTYgMjU2LTExNC42IDI1Ni0yNTZTMzk3LjQgMCAyNTYgMHptMCAxMjhjMzUuMyAwIDY0IDI4LjcgNjQgNjRzLTI4LjcgNjQtNjQgNjQtNjQtMjguNy02NC02NCAyOC43LTY0IDY0LTY0em0wIDI4OGMtODUuNSAwLTE2MC42LTUzLjMtMTkwLjQtMTI4aDM4MC44Yy0yOS44IDc0LjctMTA0LjkgMTI4LTE5MC40IDEyOHoiLz48L3N2Zz4=" alt="Admin">
+            <div class="admin-info">
+                <h5>Admin</h5>
+                <p><span class="badge bg-success">En ligne</span></p>
+            </div>
+        </div>
+        <ul class="nav-menu">
+            <a href="index.html">           
+                 <li ><i class="fas fa-tachometer-alt"></i> Dashboard</li>
+            </a>
+            <a href="Facture.html">            
+                <li><i class="fas fa-file-invoice"></i>Facture</li>
+            </a>
+            <a href="Category.html">
+                <li><i class="fas fa-tags"></i> Category</li>
+            </a>
+            <a href="product.html">
+                <li class="active"><i class="fas fa-box"></i> Product</li>
+            </a>
+            <a href="Customer.html">
+                <li><i class="fas fa-users"></i> Customer</li>
+            </a>
+            <a href="stock.html">
+                <li><i class="fas fa-boxes"></i> Stock</li>
+            </a>
+            <a href="archife.html">
+                <li ><i class="fas fa-archive"></i> archife Factures </li>
+            </a>
+            <li><i class="fas fa-sign-in-alt"></i> Purchase Products</li>
+            <li><i class="fas fa-user-cog"></i> System Users</li>
+        </ul>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Système d'Inventaire</h1>
+        <div class="user-profile">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSJjdXJyZW50Q29sb3IiIGQ9Ik0yNTYgMEMxMTQuNiAwIDAgMTE0LjYgMCAyNTZzMTE0LjYgMjU2IDI1NiAyNTYgMjU2LTExNC42IDI1Ni0yNTZTMzk3LjkgMCAyNTYgMHptMCAxMjhzMzUuMyAwIDY0IDI4LjcgNjQgNjRzLTI4LjcgNjQtNjQgNjQtNjQtMjguNy02NC02NCAyOC43LTY0IDY0LTY0em0wIDI4OGMtODUuNSAwLTE2MC42LTUzLjMtMTkwLjQtMTI4aDM4MC44Yy0yOS44IDc0LjctMTA0LjkgMTI4LTE5MC40IDEyOHoiLz48L3N2Zz4=" alt="User">
+            <span>Admin</span>
+        </div>
+    </div>
+
+
+        <!-- Products Table (existing structure) -->
+     
+    <!-- Main Content -->
+    <div class="main-content">
+        <h2 class="page-title">Liste des Produits</h2>
+        
+        <div class="table-container">
+            <div class="table-header">
+                <div>
+                    <button type="button" class="btn btn-add btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                        <i class="fa-solid fa-plus"></i> Ajouter un Produit
+                      </button>
+                    <button class="btn btn-export text-white btn-sm">
+                        <i class="fas fa-file-export"></i> Exporter
+                    </button>
+                </div>
+                <div class="search-box">
+                    <div class="input-group">
+                        <input type="text" class="form-control form-control-sm" placeholder="Search...">
+                        <button class="btn btn-outline-secondary btn-sm" type="button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="entries-control mb-3">
+                <span>Afficher</span>
+                <select class="form-select form-select-sm entries-dropdown">
+                    <option selected>10</option>
+                    <option>25</option>
+                    <option>50</option>
+                    <option>100</option>
+                </select>
+                <span>entrées</span>
+            </div>
+            
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Référonce</th>
+                        <th>Code</th>
+                        <th>Catégorie</th>
+                        <th>Nom </th>
+                        <th>Prix</th>
+                        <th>Quantité</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>2000</td>
+                        <td>20</td>
+                        <td>181</td>
+                        <td>Catégorie</td>
+                        <td><i class="fas fa-check-circle img-icon"></i></td>
+                        <td>Catégorie Un</td>
+                        <td>
+                            <button class="btn btn-primary btn-sm action-btn">
+                                <i class="fas fa-edit"></i> Modifier
+                            </button>
+                            <button class="btn btn-danger btn-sm action-btn">
+                                <i class="fas fa-trash-alt"></i> Supprimer
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>2000</td>
+
+                        <td>20</td>
+                        <td>181</td>
+                        <td>Catégorie</td>
+                        <td><i class="fas fa-check-circle img-icon"></i></td>
+                        <td>Catégorie Un</td>
+                        <td>
+                            <button class="btn btn-primary btn-sm action-btn">
+                                <i class="fas fa-edit"></i> Modifier
+                            </button>
+                            <button class="btn btn-danger btn-sm action-btn">
+                                <i class="fas fa-trash-alt"></i> Supprimer
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>2000</td>
+
+                        <td>20</td>
+                        <td>181</td>
+                        <td>Catégorie</td>
+                        <td><i class="fas fa-check-circle img-icon"></i></td>
+                        <td>Catégorie Un</td>
+                        <td>
+                            <button class="btn btn-primary btn-sm action-btn">
+                                <i class="fas fa-edit"></i> Modifier
+                            </button>
+                            <button class="btn btn-danger btn-sm action-btn">
+                                <i class="fas fa-trash-alt"></i> Supprimer
+                            </button>
+                        </td>
+                    </tr>
+                     <tr>
+                        <td>1</td>
+                        <td>2000</td>
+
+                        <td>20</td>
+                        <td>181</td>
+                        <td>Catégorie</td>
+                        <td><i class="fas fa-check-circle img-icon"></i></td>
+                        <td>Catégorie Un</td>
+                        <td>
+                            <button class="btn btn-primary btn-sm action-btn">
+                                <i class="fas fa-edit"></i> Modifier
+                            </button>
+                            <button class="btn btn-danger btn-sm action-btn">
+                                <i class="fas fa-trash-alt"></i> Supprimer
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>2000</td>
+
+                        <td>Produit Cinq</td>
+                        <td>39</td>
+                        <td>88</td>
+                        <td><i class="fas fa-check-circle img-icon"></i></td>
+                        <td>Catégorie Trois</td>
+                        <td>
+                            <button class="btn btn-primary btn-sm action-btn">
+                                <i class="fas fa-edit"></i> Modifier
+                            </button>
+                            <button class="btn btn-danger btn-sm action-btn">
+                                <i class="fas fa-trash-alt"></i> Supprimer
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>2000</td>
+
+                        <td>Produit Six</td>
+                        <td>66</td>
+                        <td>166</td>
+                        <td><i class="fas fa-check-circle img-icon"></i></td>
+                        <td>Catégorie Quatre</td>
+                        <td>
+                            <button class="btn btn-primary btn-sm action-btn">
+                                <i class="fas fa-edit"></i> Modifier
+                            </button>
+                            <button class="btn btn-danger btn-sm action-btn">
+                                <i class="fas fa-trash-alt"></i> Supprimer
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="pagination-info">
+                <div>
+                    Affichage de 1 à 6 sur 6 entrées
+                </div>
+                <div>
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination pagination-sm">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">Précédent</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Suivant</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Modal for Add Product Form -->
+  <div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-green">
+          <h5 class="modal-title" id="addProductModalLabel">Ajouter un Produit</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="productForm">
+            <div class="mb-3">
+                <label for="productCategory" class="form-label">Catégorie</label>
+                <select class="form-select" id="productCategory" name="productCategory" required>
+                  <option value="">-- Choisissez une Catégorie --</option>
+                  <option value="categorie_un">Catégorie Un</option>
+                  <option value="categorie_deux">Catégorie Deux</option>
+                  <option value="categorie_trois">Catégorie Trois</option>
+                </select>
+              </div>
+            <div class="mb-3">
+              <label for="productName" class="form-label">Nom du Produit</label>
+              <input type="text" class="form-control" id="productName" name="productName" required>
+            </div>
+            <div class="mb-3">
+              <label for="productPrice" class="form-label">code</label>
+              <input type="number" step="0.01" class="form-control" id="productPrice" name="productPrice" required>
+            </div>
+            <div class="mb-3">
+              <label for="productQuantity" class="form-label">Quantité</label>
+              <input type="number" class="form-control" id="productQuantity" name="productQuantity" required>
+            </div>
+            <div class="mb-3">
+              <label for="productImage" class="form-label">prix</label>
+              <input type="number" class="form-control" id="productImage" name="productImage" accept="image/*">
+            </div>
+        
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+          <button type="submit" class="btn btn-success" form="productForm">Soumettre</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS and dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // JavaScript for form submission
+    document.getElementById('productForm').addEventListener('submit', function(event) {
+      event.preventDefault(); // Prevent default form submission
+
+      // Collect form data
+      const productName = document.getElementById('productName').value;
+      const productPrice = document.getElementById('productPrice').value;
+      const productQuantity = document.getElementById('productQuantity').value;
+      const productCategory = document.getElementById('productCategory').value;
+
+      // Basic validation
+      if (!productName || !productPrice || !productQuantity || !productCategory) {
+        alert('Veuillez remplir tous les champs obligatoires.');
+        return;
+      }
+
+      // Show success message
+      alert(`Produit ajouté avec succès :
+        Nom : ${productName}
+        Prix : ${productPrice}
+        Quantité : ${productQuantity}
+        Catégorie : ${productCategory}`);
+
+      // Reset form
+      this.reset();
+
+      // Close modal
+      const modal = bootstrap.Modal.getInstance(document.getElementById('addProductModal'));
+      modal.hide();
+    });
+  </script>
+</body>
+</html>
